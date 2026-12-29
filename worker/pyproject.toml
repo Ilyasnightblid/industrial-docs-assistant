@@ -1,0 +1,39 @@
+[project]
+name = "worker-service"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "psycopg[binary]==3.3.11",
+  "httpx==0.29.0",
+  "pydantic-settings==2.16.4",
+]
+
+[project.optional-dependencies]
+# Heavy parsing dependencies, not needed by the unit tests.
+parse = ["docling==2.159.2", "torch", "torchvision", "tokenizers"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+torchvision = { index = "pytorch-cpu" }
+
+# CPU-only PyTorch: the default Linux wheels pull several GB of CUDA libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
