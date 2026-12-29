@@ -1,0 +1,25 @@
+openapi: 3.1.0
+info: { title: Industrial Docs Assistant - internal AI API, version: 0.1.0 }
+security: [ { serviceToken: [] } ]
+paths:
+  /internal/chat:
+    post:
+      summary: Called by api. Server-sent events as in public.yaml, without message_id and latency_ms added by api.
+      requestBody: { content: { application/json: { schema: { type: object, required: [question, allowed_space_ids, request_id], properties: {
+        question: { type: string }, request_id: { type: string },
+        history: { type: array, items: { type: object, properties: { role: { type: string }, content: { type: string } } } },
+        allowed_space_ids: { type: array, items: { type: string, format: uuid }, description: "Empty means nothing, never all." } } } } } }
+      responses: { '200': { description: text/event-stream } }
+  /internal/search:
+    post:
+      summary: Called by mcp
+      requestBody: { content: { application/json: { schema: { type: object, required: [query, allowed_space_ids], properties: {
+        query: { type: string }, limit: { type: integer, maximum: 10 }, allowed_space_ids: { type: array, items: { type: string, format: uuid } } } } } } }
+      responses: { '200': { description: "{passages: [...]}" } }
+  /internal/embed:
+    post:
+      summary: Called by worker
+      requestBody: { content: { application/json: { schema: { type: object, required: [texts], properties: { texts: { type: array, maxItems: 64, items: { type: string } } } } } } }
+      responses: { '200': { description: "{model, embeddings}" } }
+components:
+  securitySchemes: { serviceToken: { type: http, scheme: bearer } }

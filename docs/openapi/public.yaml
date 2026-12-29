@@ -1,0 +1,64 @@
+openapi: 3.1.0
+info: { title: Industrial Docs Assistant - public API, version: 0.1.0 }
+security: [ { bearer: [] } ]
+paths:
+  /api/auth/login:
+    post:
+      security: []
+      requestBody: { content: { application/json: { schema: { type: object, required: [email, password], properties: { email: { type: string }, password: { type: string } } } } } }
+      responses:
+        '200': { description: JWT, content: { application/json: { schema: { type: object, properties: { token: { type: string }, expires_in: { type: integer } } } } } }
+        '401': { $ref: '#/components/responses/Problem' }
+  /api/spaces:
+    get: { summary: Spaces of the current user, responses: { '200': { description: "[{id, name, role}]" } } }
+  /api/spaces/{id}/documents:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    post:
+      summary: Upload (EDITOR)
+      requestBody: { content: { multipart/form-data: { schema: { type: object, required: [file], properties: { file: { type: string, format: binary }, title: { type: string } } } } } }
+      responses:
+        '202': { description: "Document, status PENDING" }
+        '403': { $ref: '#/components/responses/Problem' }
+        '404': { $ref: '#/components/responses/Problem' }
+        '409': { description: Same file already in this space }
+        '413': { description: File over 20 MB }
+        '415': { description: Content is not PDF, DOCX or Markdown }
+    get:
+      summary: List with status (READER)
+      responses: { '200': { description: "[{id, title, filename, mime_type, status, error_message, created_at}]" }, '404': { $ref: '#/components/responses/Problem' } }
+  /api/documents/{id}/file:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get: { summary: Original file (READER), responses: { '200': { description: File bytes }, '404': { $ref: '#/components/responses/Problem' } } }
+  /api/documents/{id}:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    delete: { summary: Delete document, file and chunks (EDITOR), responses: { '204': { description: Deleted }, '403': { $ref: '#/components/responses/Problem' }, '404': { $ref: '#/components/responses/Problem' } } }
+  /api/conversations:
+    post: { summary: New conversation, responses: { '201': { description: "{id, title, created_at}" } } }
+    get: { summary: Own conversations, responses: { '200': { description: List } } }
+  /api/conversations/{id}/messages:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    get: { summary: History with sources (owner), responses: { '200': { description: "[{id, role, content, feedback, created_at, sources}]" }, '404': { $ref: '#/components/responses/Problem' } } }
+    post:
+      summary: Question (owner). Returns a server-sent event stream.
+      requestBody: { content: { application/json: { schema: { type: object, required: [question], properties: { question: { type: string, maxLength: 4000 } } } } } }
+      responses:
+        '200':
+          description: >
+            text/event-stream. Events: status {step}, token {text}, sources [{n, kind,
+            document_id, title, page, excerpt}], retract {text}, done {message_id, latency_ms,
+            tokens_in, tokens_out}, error {code, message}.
+          content: { text/event-stream: { schema: { type: string } } }
+        '404': { $ref: '#/components/responses/Problem' }
+        '429': { description: Too many questions }
+  /api/messages/{id}/feedback:
+    parameters: [ { $ref: '#/components/parameters/Id' } ]
+    post:
+      summary: Feedback (owner)
+      requestBody: { content: { application/json: { schema: { type: object, required: [value], properties: { value: { type: string, enum: [UP, DOWN] } } } } } }
+      responses: { '204': { description: Saved }, '404': { $ref: '#/components/responses/Problem' } }
+components:
+  securitySchemes: { bearer: { type: http, scheme: bearer, bearerFormat: JWT } }
+  parameters:
+    Id: { name: id, in: path, required: true, schema: { type: string, format: uuid } }
+  responses:
+    Problem: { description: Error, content: { application/problem+json: { schema: { type: object } } } }
