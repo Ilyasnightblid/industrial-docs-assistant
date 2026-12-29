@@ -22,7 +22,8 @@ test("sign in, upload, ask, open the cited source", async ({ page }) => {
         `## Réglage\nLe réglage de la machine d'essai ${code} se fait à 17 bar.\n`,
     ),
   });
-  const row = page.getByRole("listitem").filter({ hasText: title });
+  // Scoped to the document list: the answer also lists the document among its sources.
+  const row = page.locator("section.documents").getByRole("listitem").filter({ hasText: title });
   await expect(row.getByText("prêt")).toBeVisible({ timeout: 180_000 });
 
   await page.getByLabel("Votre question").fill(`À quelle pression régler la machine ${code} ?`);

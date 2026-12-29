@@ -38,7 +38,7 @@ for (const flow of flows) {
     await page.getByRole("button", { name: "Envoyer" }).click();
     const answer = page.locator("article.ASSISTANT").last();
     // The feedback buttons appear once the saved message has replaced the stream.
-    await expect(answer.getByRole("button", { name: "Utile" })).toBeVisible({ timeout: 120_000 });
+    await expect(answer.getByRole("button", { name: "Utile", exact: true })).toBeVisible({ timeout: 120_000 });
 
     if (flow.sources.length === 0) {
       await expect(answer).toContainText(REFUSAL_HINT);
@@ -49,6 +49,10 @@ for (const flow of flows) {
       }
       await answer.locator("button.cite").first().click();
       await expect(page.locator("aside.viewer")).toBeVisible();
+      // A PDF source must be drawn, not only listed.
+      if (flow.name === "documents") {
+        await expect(page.locator("aside.viewer .pager")).toContainText(/Page \d+ \/ \d+/);
+      }
       await page.waitForTimeout(1500); // let pdf.js draw the page before the screenshot
     }
     if (shots) await page.screenshot({ path: `${shots}/${flow.name}.png` });
