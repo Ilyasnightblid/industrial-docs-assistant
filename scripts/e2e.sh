@@ -12,4 +12,4 @@ docker run --rm --network industrial-docs-assistant_default \
   -e SCREENSHOTS="${SCREENSHOTS:+/shots}" \
   -v "$root/e2e:/src:ro" -v "$root/docs/screenshots:/shots" \
   mcr.microsoft.com/playwright:v1.66.1-noble \
-  sh -ec "cp -r /src /work && cd /work && npm ci --no-audit --no-fund --silent && npx playwright test"
+  sh -ec "cp -r /src /work && cd /work && npm install --no-audit --no-fund --silent && npx playwright test"

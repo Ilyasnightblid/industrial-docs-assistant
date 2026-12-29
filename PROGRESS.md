@@ -1,56 +1,40 @@
 # Progress
 
-**Stopped on 2026-12-29: less than 8 GB free on C:, where Docker stores its data** (CLAUDE.md,
-"Protect the machine"). 28.1 GB free at the start, 7.6 GB at the stop. The project itself is on F:
-(more than 100 GB free). Containers are stopped.
+**Stopped on 2026-12-29 17:00: disk errors on F: (Hitachi HDD).** Windows logged `disk` event 51
+(69 times) and NTFS events 50 and 140 (write lost on F:). Docker then returned I/O errors and a
+read-only file system. Docker Desktop is stopped. The Git repository passed `git fsck`; a bundle
+of it is in `D:\sauvegarde-prjt1\`.
 
-Machine: owner's Windows 10 PC (neither Codespaces nor Mac). The Mac precautions are applied.
+Machine: owner's Windows 10 PC. Docker data is now in `F:\docker\DockerDesktopWSL`.
+Owner's rule: nothing stored on C:.
 
 ## Status
 
 | Step | State |
 | --- | --- |
 | 1 Foundations | **Done** |
-| 2 Minimal RAG | Code written, unit tests pass. **Recall@5 never measured** |
-| 3 Spring Boot API | Code written, integration tests pass. **Not run through the live stack** |
-| 4 React interface | Code written, unit tests pass, images build. **Not tried in a browser.** No README |
-| 5 Hybrid search, evaluation | Code written, unit tests pass. No run, no calibration, 20 gold questions of 50 |
-| 6 LangGraph agent | Graph written, every path tested with fakes. Metrics check not done |
-| 7 MCP | Server written and tested. **Not in compose; agent not connected** (equipment tools are `None`) |
-| 8 Finish | Not started |
+| 2 Minimal RAG | Code written, tests pass. **Recall@5 never measured** |
+| 3 Spring Boot API | Code written, tests pass. Stack started healthy; **upload and question not run** |
+| 4 React interface | Code written, tests pass. **Not tried in a browser.** No README |
+| 5 Hybrid search, evaluation | Gold set 50 and calibration 20 (all unreviewed). **No run** |
+| 6 LangGraph agent | Graph written, paths tested with fakes. Metrics check not done |
+| 7 MCP | Server, agent connection and demo client written. **Live call not run** |
+| 8 Finish | Playwright specs, workflows, ADRs, walkthrough, scripts written, **none run**. README, security review and handover missing |
 
-## Observed results
+## Observed results (this day)
 
-- Step 1: `docker compose up -d` from a fresh clone: `postgres` healthy, `migrate` exited 0;
-  15 machines, 120 interventions, 3 spaces.
-- Tests at their last run: Java 9 passed, AI 24, worker 6 (before later edits to nothing in
-  `worker/`), MCP 5, web 5 and build OK. `scripts/ci.sh` as a whole was last run at step 1.
-  `mcp/server.py` had a one-line settings change after its tests (not re-run).
-- Images built: `ai` 2.2 GB, `worker` 3.0 GB, `api`, `web`. The `ai` image predates the hybrid
-  search and the graph: rebuild it.
-- The first full start did not finish: `ai` was still downloading the embedding model.
-  `api`, `web` and `worker` never started.
-
-## Open problems and deviations
-
-- Disk: move the Docker disk image to F: (Docker Desktop > Settings > Resources > Advanced >
-  Disk image location), or free space on C:.
-- Variant C (reranker, about 2.3 GB more) has not been run.
-- Sections are chunked separately and only split above 500 tokens: short sections stay below the
-  400-600 target so that page citations stay precise.
-- The SSE `done` event also carries `message_id`, needed for feedback.
-- A `seed` one-shot service queues the fictional corpus when `SEED_DEMO=true`.
-- Planned for step 7: equipment tools only for users who can read the Maintenance space.
-- `data/sources.yaml` is empty: no public document was downloaded or reviewed.
-- `.claude/hooks/block_push.py` needs `python3`, which is only the Store stub on this PC: the hook
-  blocks nothing here. Nothing was pushed, and no remote is configured.
-- The kit arrived as a zip with the spec at the root; originals are excluded in `.git/info/exclude`.
-- Commit identity (this repository only): the GitHub no-reply address of the owner's public commits.
-- Not written yet: ADRs, README, WALKTHROUGH, Playwright, image and evaluation workflows,
-  `scripts/download_corpus.sh`, security review.
+- AI tests: 28 passed, ruff clean. `actionlint`: exit 0.
+- All images built. `docker compose up -d`: every service started, health checks passed.
+- Ingestion of the 14 fictional documents **failed** (`/models` read-only: `Errno 30`, while
+  Docling downloaded its models). To retry on a healthy disk.
+- Java, web, worker and MCP tests were not re-run.
 
 ## Next action
 
-1. Check `df -h /c` (at least 8 GB free, about 15 GB is comfortable).
-2. `docker compose build ai`, then `docker compose up -d`; wait for the model download.
-3. Run steps 2 to 4 "Done when": Recall@5 for A, upload and question over HTTP, browser flows.
+1. Disk: owner checks F:, or moves the Docker disk image to D: (SSD, about 110 GB free).
+2. `docker compose up -d`, then `bash scripts/wait_for_ingestion.sh` (failed jobs must be
+   queued again, or recreate this project's volumes with `docker compose down -v`).
+3. `bash scripts/evaluate.sh retrieval A`, then `B`, `calibrate B`, `answers`.
+4. `SCREENSHOTS=1 bash scripts/e2e.sh`, demo client
+   (`docker compose exec mcp python -m mcp_service.demo P-204`).
+5. README in French, security review against spec section 9, final handover.
