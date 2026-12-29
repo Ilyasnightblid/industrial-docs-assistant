@@ -1,6 +1,7 @@
 """Docling parsing into blocks of (heading path, text, page). OCR is disabled."""
 
 from functools import lru_cache
+from io import BytesIO
 from pathlib import Path
 
 from worker_service.chunking import Block
@@ -38,9 +39,9 @@ def parse(path: Path, mime_type: str, title: str, timeout_seconds: int = 300) ->
         raise UserError("Format de fichier non pris en charge.")
     try:
         # Stored files have generated names without extension, so the type is given here.
-        stream = DocumentStream(name=f"document.{extension}", stream=path.open("rb"))
-        with stream.stream:
-            result = converter(timeout_seconds).convert(stream)
+        # Docling only accepts an in-memory stream; uploads are limited to 20 MB.
+        stream = DocumentStream(name=f"document.{extension}", stream=BytesIO(path.read_bytes()))
+        result = converter(timeout_seconds).convert(stream)
     except Exception as error:
         raise UserError("Le fichier est illisible ou endommagé.") from error
     if result.status != ConversionStatus.SUCCESS:
