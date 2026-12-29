@@ -1,0 +1,38 @@
+# The default values below are for local development only. Override them in .env.
+name: industrial-docs-assistant
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg17
+    environment:
+      POSTGRES_DB: docs
+      POSTGRES_USER: owner
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-owner}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U owner -d docs"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    mem_limit: 512m
+
+  migrate:
+    image: flyway/flyway:13.15.0-alpine
+    command: -connectRetries=10 migrate
+    environment:
+      FLYWAY_URL: jdbc:postgresql://postgres:5432/docs
+      FLYWAY_USER: owner
+      FLYWAY_PASSWORD: ${POSTGRES_PASSWORD:-dev-only-owner}
+      FLYWAY_PLACEHOLDERS_API_PASSWORD: ${API_DB_PASSWORD:-dev-only-api}
+      FLYWAY_PLACEHOLDERS_AI_PASSWORD: ${AI_DB_PASSWORD:-dev-only-ai}
+      FLYWAY_PLACEHOLDERS_WORKER_PASSWORD: ${WORKER_DB_PASSWORD:-dev-only-worker}
+      FLYWAY_PLACEHOLDERS_MCP_PASSWORD: ${MCP_DB_PASSWORD:-dev-only-mcp}
+    volumes:
+      - ./db/migrations:/flyway/sql:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
