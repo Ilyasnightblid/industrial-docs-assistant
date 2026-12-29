@@ -45,6 +45,8 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
+      MCP_URL: http://mcp:8000/mcp
+      MCP_AGENT_TOKEN: ${MCP_AGENT_TOKEN:-dev-only-mcp-agent-token-change-me-00}
     volumes:
       - models:/models
     depends_on:
@@ -59,6 +61,21 @@ services:
       start_period: 30m
       start_interval: 5s
     mem_limit: 4g
+
+  mcp:
+    build: ./mcp
+    image: industrial-docs-assistant/mcp
+    environment:
+      DATABASE_URL: postgresql://mcp_user:${MCP_DB_PASSWORD:-dev-only-mcp}@postgres:5432/docs
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-only-internal-token-change-me-0000}
+      MCP_DEMO_TOKEN: ${MCP_DEMO_TOKEN:-dev-only-mcp-demo-token-change-me-000}
+      MCP_AGENT_TOKEN: ${MCP_AGENT_TOKEN:-dev-only-mcp-agent-token-change-me-00}
+    ports:
+      - "127.0.0.1:8001:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    mem_limit: 256m
 
   seed:
     build: ./worker

@@ -17,3 +17,6 @@ class Settings(BaseSettings):
     reranker_enabled: bool = False
     reranker_model: str = "BAAI/bge-reranker-v2-m3"
     evidence_threshold: float = 0.0
+    # Equipment tools of the agent. An empty URL disables them.
+    mcp_url: str = ""
+    mcp_agent_token: str = "dev-only-mcp-agent-token-change-me-00"

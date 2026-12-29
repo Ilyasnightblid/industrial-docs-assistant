@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from ai_service.chat import ChatRequest, chat_events
 from ai_service.config import Settings
 from ai_service.db import open_pool
+from ai_service.equipment import McpEquipmentTools
 from ai_service.graph import build_graph
 from ai_service.llm import build_llm
 from ai_service.search import Retriever
@@ -45,7 +46,10 @@ async def lifespan(app: FastAPI):
     reranker = Reranker(settings.reranker_model) if settings.reranker_enabled else None
     mode = "rerank" if reranker else settings.search_mode
     app.state.retriever = Retriever(pool, app.state.embedder, mode, reranker)
-    app.state.graph = build_graph(app.state.retriever, build_llm(settings), None, settings)
+    tools = None
+    if settings.mcp_url:
+        tools = McpEquipmentTools(settings.mcp_url, settings.mcp_agent_token)
+    app.state.graph = build_graph(app.state.retriever, build_llm(settings), tools, settings)
     yield
     pool.close()
 

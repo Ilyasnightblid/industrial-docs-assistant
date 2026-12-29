@@ -6,13 +6,13 @@ from uuid import uuid4
 from fastapi.testclient import TestClient
 
 from ai_service.config import Settings
-from ai_service.graph import build_graph, parse_analysis
+from ai_service.graph import MAINTENANCE_SPACE, build_graph, parse_analysis
 from ai_service.llm import FakeLLM
 from ai_service.main import app
 from ai_service.prompts import REFUSAL
 from ai_service.search import Passage
 
-SPACES = [str(uuid4())]
+SPACES = [str(MAINTENANCE_SPACE)]
 
 
 def passage(similarity=0.9):
@@ -169,3 +169,11 @@ def test_invalid_analysis_falls_back_to_document_search():
     for raw in ("pas du JSON", '{"needs_documents": 3}', "{"):
         result = parse_analysis(raw, "brut")
         assert result.standalone_question == "brut" and result.needs_documents
+
+
+def test_equipment_tools_are_closed_to_other_spaces():
+    tools = Tools()
+    question = "Combien de pannes sur P-204 en 2026 ?"
+    events = run(question, Retriever(), tools=tools, spaces=[str(uuid4())])
+    assert tools.calls == []
+    assert dict(events)["retract"] == {"text": REFUSAL}

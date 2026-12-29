@@ -29,6 +29,9 @@ from ai_service.prompts import (
 
 log = logging.getLogger("graph")
 
+# Maintenance data belongs to this space (V3__seed_spaces.sql).
+MAINTENANCE_SPACE = UUID("00000000-0000-0000-0000-000000000001")
+
 
 class Analysis(BaseModel):
     standalone_question: str
@@ -88,7 +91,9 @@ def build_graph(retriever, llm, tools: EquipmentTools | None, settings):
         branches = []
         if analysis.needs_documents:
             branches.append("documents")
-        if analysis.needs_equipment and analysis.equipment_code and tools is not None:
+        may_read = MAINTENANCE_SPACE in [UUID(str(s)) for s in state["spaces"]]
+        wanted = analysis.needs_equipment and analysis.equipment_code
+        if wanted and tools is not None and may_read:
             branches.append("equipment")
         return branches or "refuse"
 
