@@ -1,0 +1,15 @@
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_ignore_empty=True)
+
+    database_url: str = "postgresql://ai_user:dev-only-ai@postgres:5432/docs"
+    internal_token: str = "dev-only-internal-token-change-me-0000"
+    embedding_model: str = "BAAI/bge-m3"
+    llm_fake: bool = True
+    llm_base_url: str | None = None
+    llm_api_key: str | None = None
+    llm_model: str | None = None
+    llm_max_output_tokens: int = 700
+    top_k: int = 5
