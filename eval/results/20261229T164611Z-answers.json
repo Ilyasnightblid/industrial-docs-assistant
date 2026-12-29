@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-29T16:46:11+00:00",
+  "commit": "fec89f5",
+  "status": "résultats provisoires",
+  "config": {
+    "llm": "fake",
+    "embedding_model": "BAAI/bge-m3",
+    "search_mode": "hybrid",
+    "reranker_enabled": false,
+    "evidence_threshold": 0.5562
+  },
+  "correct_refusal_rate": 0.8,
+  "false_refusal_rate": 0.03333333333333333,
+  "tool_accuracy": 1.0,
+  "p95_latency_ms": 278.3,
+  "average_tokens": 353.4,
+  "errors": 0,
+  "details": [
+    {
+      "id": "g01",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g02",
+      "type": "document",
+      "refused": true
+    },
+    {
+      "id": "g03",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g04",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g05",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g06",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g07",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g08",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g09",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g10",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g11",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g12",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g13",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g14",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g15",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g16",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g17",
+      "type": "out_of_scope",
+      "refused": false
+    },
+    {
+      "id": "g18",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g19",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g20",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g21",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g22",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g23",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g24",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g25",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g26",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g27",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g28",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g29",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g30",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g31",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g32",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g33",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g34",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g35",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g36",
+      "type": "document",
+      "refused": false
+    },
+    {
+      "id": "g37",
+      "type": "out_of_scope",
+      "refused": false
+    },
+    {
+      "id": "g38",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g39",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g40",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g41",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g42",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g43",
+      "type": "out_of_scope",
+      "refused": true
+    },
+    {
+      "id": "g44",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g45",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g46",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g47",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g48",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g49",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    },
+    {
+      "id": "g50",
+      "type": "equipment",
+      "refused": false,
+      "tool_ok": true
+    }
+  ]
+}
