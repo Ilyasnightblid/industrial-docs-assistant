@@ -19,9 +19,10 @@ commit="$(git rev-parse --short HEAD)"
 # A run on modified code must say so.
 [ -z "$(git status --porcelain -- ai worker db data)" ] || commit="$commit-dirty"
 
-docker compose exec -T ai rm -rf /tmp/eval
+# docker cp writes as root, so the clean-up and the ownership change need root too.
+docker compose exec -T -u 0 ai rm -rf /tmp/eval
 docker compose cp eval ai:/tmp/eval
-docker compose exec -T ai rm -rf /tmp/eval/results
+docker compose exec -T -u 0 ai sh -c "rm -rf /tmp/eval/results && chown -R app /tmp/eval"
 status=0
 docker compose exec -T -e GIT_COMMIT="$commit" ai \
   python -m "${command[@]}" --out /tmp/eval/results \
