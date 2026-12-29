@@ -1,0 +1,42 @@
+[project]
+name = "ai-service"
+version = "0.1.0"
+requires-python = "==3.12.*"
+dependencies = [
+  "fastapi==0.170.2",
+  "uvicorn==0.58.0",
+  "pydantic-settings==2.16.4",
+  "psycopg[binary]==3.3.11",
+  "psycopg-pool==3.3.4",
+  "httpx==0.29.0",
+  "openai==3.76.1",
+]
+
+[project.optional-dependencies]
+# Heavy model dependencies, only needed to run the real embedding model.
+model = ["torch==2.16.0", "sentence-transformers==6.3.0"]
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }
+
+# CPU-only PyTorch: the default Linux wheels pull several GB of CUDA libraries.
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
