@@ -1,0 +1,10 @@
+# Public French technical documents, downloaded by scripts/download_corpus.sh, never committed.
+# Add an entry only after checking its terms of use. Skip any document whose terms are unclear.
+#
+# Empty on purpose: the terms of each candidate document still need to be reviewed by the owner.
+#
+# - url: https://example.org/guide.pdf
+#   publisher: ...
+#   licence: ...
+#   sha256: ...
+documents: []
