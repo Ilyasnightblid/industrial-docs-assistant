@@ -34,5 +34,112 @@ services:
       postgres:
         condition: service_healthy
 
+  ai:
+    build: ./ai
+    image: industrial-docs-assistant/ai
+    environment:
+      DATABASE_URL: postgresql://ai_user:${AI_DB_PASSWORD:-dev-only-ai}@postgres:5432/docs
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-only-internal-token-change-me-0000}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+      LLM_FAKE: ${LLM_FAKE:-true}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_MODEL: ${LLM_MODEL:-}
+    volumes:
+      - models:/models
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      # The first start downloads the embedding model (about 2.3 GB).
+      start_period: 30m
+      start_interval: 5s
+    mem_limit: 4g
+
+  seed:
+    build: ./worker
+    image: industrial-docs-assistant/worker
+    command: python -m worker_service.seed_corpus
+    environment:
+      # api_user is the role allowed to create documents and jobs.
+      DATABASE_URL: postgresql://api_user:${API_DB_PASSWORD:-dev-only-api}@postgres:5432/docs
+      SEED_DEMO: ${SEED_DEMO:-true}
+    volumes:
+      - files:/files
+      - ./data/corpus:/corpus:ro
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  worker:
+    image: industrial-docs-assistant/worker
+    environment:
+      DATABASE_URL: postgresql://worker_user:${WORKER_DB_PASSWORD:-dev-only-worker}@postgres:5432/docs
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-only-internal-token-change-me-0000}
+      EMBEDDING_MODEL: ${EMBEDDING_MODEL:-BAAI/bge-m3}
+    volumes:
+      - models:/models
+      - files:/files
+    depends_on:
+      ai:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import os,time; assert time.time()-os.path.getmtime('/tmp/worker-alive') < 600"]
+      interval: 30s
+      retries: 3
+      start_period: 5m
+      start_interval: 5s
+    mem_limit: 2g
+
+  api:
+    build: ./api
+    image: industrial-docs-assistant/api
+    environment:
+      API_DB_PASSWORD: ${API_DB_PASSWORD:-dev-only-api}
+      JWT_SECRET: ${JWT_SECRET:-dev-only-jwt-secret-change-me-0000000000}
+      INTERNAL_TOKEN: ${INTERNAL_TOKEN:-dev-only-internal-token-change-me-0000}
+      SEED_DEMO: ${SEED_DEMO:-true}
+      DEMO_PASSWORD: ${DEMO_PASSWORD:-demo-local-only}
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - files:/files
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      ai:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/8080 && printf 'GET /actuator/health HTTP/1.0\\r\\n\\r\\n' >&3 && grep -q UP <&3"]
+      interval: 10s
+      retries: 6
+      start_period: 90s
+      start_interval: 3s
+    mem_limit: 768m
+
+  web:
+    build: ./web
+    image: industrial-docs-assistant/web
+    ports:
+      - "127.0.0.1:3000:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1:8080/"]
+      interval: 10s
+      retries: 3
+      start_period: 10s
+      start_interval: 2s
+    mem_limit: 128m
+
 volumes:
   pgdata:
+  models:
+  files:
