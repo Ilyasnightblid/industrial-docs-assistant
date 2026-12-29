@@ -6,6 +6,7 @@ python -m ai_service.evaluate --questions /eval/gold.jsonl --variant A --out /ev
 import argparse
 import json
 import os
+import time
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -27,10 +28,18 @@ def load(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line]
 
 
+VARIANTS = {"A": "vector", "B": "hybrid", "C": "rerank"}
+
+
+def p95(values: list[float]) -> float:
+    ordered = sorted(values)
+    return ordered[max(0, -(-95 * len(ordered) // 100) - 1)]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--questions", type=Path, default=Path("/eval/gold.jsonl"))
-    parser.add_argument("--variant", default="A")
+    parser.add_argument("--variant", choices=list(VARIANTS), default="A")
     parser.add_argument("--out", type=Path, default=Path("/eval/results"))
     parser.add_argument("--min-recall", type=float)
     args = parser.parse_args()
@@ -39,11 +48,15 @@ def main() -> None:
     questions = load(args.questions)
     details = []
     for q in (q for q in questions if q["type"] == "document"):
-        passages = remote_search(settings, q["question"], [SPACE_IDS[q["space"]]], 5)
+        mode = VARIANTS[args.variant]
+        start = time.perf_counter()
+        passages = remote_search(settings, q["question"], [SPACE_IDS[q["space"]]], 5, mode)
+        elapsed_ms = (time.perf_counter() - start) * 1000
         details.append(
             {
                 "id": q["id"],
                 "hit": is_hit(q, passages),
+                "search_ms": round(elapsed_ms, 1),
                 "top": [
                     [p["filename"], p["page_start"], round(p["similarity"], 4)] for p in passages
                 ],
@@ -58,7 +71,13 @@ def main() -> None:
         "commit": os.environ.get("GIT_COMMIT", "unknown"),
         "variant": args.variant,
         "status": "résultats provisoires" if unreviewed else "revu",
-        "config": {"top_k": 5, "embedding_model": settings.embedding_model},
+        "config": {
+            "top_k": 5,
+            "search_mode": VARIANTS[args.variant],
+            "embedding_model": settings.embedding_model,
+            "reranker_model": settings.reranker_model if args.variant == "C" else None,
+        },
+        "p95_search_ms": p95([d["search_ms"] for d in details]),
         "questions_file": args.questions.name,
         "answerable_questions": len(details),
         "unreviewed_questions": unreviewed,

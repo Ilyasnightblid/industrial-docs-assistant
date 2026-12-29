@@ -4,6 +4,7 @@ import json
 import logging
 import secrets
 from contextlib import asynccontextmanager
+from typing import Literal
 from uuid import UUID
 
 from fastapi import Depends, FastAPI, Header, HTTPException, Request
@@ -13,6 +14,7 @@ from pydantic import BaseModel, Field
 from ai_service.chat import ChatRequest, chat_events
 from ai_service.config import Settings
 from ai_service.db import open_pool
+from ai_service.graph import build_graph
 from ai_service.llm import build_llm
 from ai_service.search import Retriever
 
@@ -33,15 +35,17 @@ def configure_logging() -> None:
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    from ai_service.embeddings import BgeEmbedder
+    from ai_service.embeddings import BgeEmbedder, Reranker
 
     configure_logging()
     settings = Settings()
     pool = open_pool(settings.database_url)
     app.state.settings = settings
     app.state.embedder = BgeEmbedder(settings.embedding_model)
-    app.state.retriever = Retriever(pool, app.state.embedder)
-    app.state.llm = build_llm(settings)
+    reranker = Reranker(settings.reranker_model) if settings.reranker_enabled else None
+    mode = "rerank" if reranker else settings.search_mode
+    app.state.retriever = Retriever(pool, app.state.embedder, mode, reranker)
+    app.state.graph = build_graph(app.state.retriever, build_llm(settings), None, settings)
     yield
     pool.close()
 
@@ -60,6 +64,8 @@ class SearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=4000)
     limit: int = Field(default=5, ge=1, le=10)
     allowed_space_ids: list[UUID]
+    # Used by the evaluation to compare variants; the default comes from configuration.
+    mode: Literal["vector", "hybrid", "rerank"] | None = None
 
 
 app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -78,14 +84,18 @@ def embed(body: EmbedRequest, request: Request) -> dict:
 
 @app.post("/internal/search", dependencies=[Depends(require_token)])
 def search(body: SearchRequest, request: Request) -> dict:
-    passages = request.app.state.retriever.search(body.query, body.allowed_space_ids, body.limit)
+    try:
+        passages = request.app.state.retriever.search(
+            body.query, body.allowed_space_ids, body.limit, body.mode
+        )
+    except ValueError as error:
+        raise HTTPException(status_code=400, detail=str(error)) from error
     return {"passages": [p.as_dict() for p in passages]}
 
 
 @app.post("/internal/chat", dependencies=[Depends(require_token)])
 def chat(body: ChatRequest, request: Request) -> StreamingResponse:
-    state = request.app.state
     return StreamingResponse(
-        chat_events(body, state.retriever, state.llm, state.settings),
+        chat_events(body, request.app.state.graph),
         media_type="text/event-stream",
     )

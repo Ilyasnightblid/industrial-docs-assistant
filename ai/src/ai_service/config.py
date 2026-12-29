@@ -13,3 +13,7 @@ class Settings(BaseSettings):
     llm_model: str | None = None
     llm_max_output_tokens: int = 700
     top_k: int = 5
+    search_mode: str = "hybrid"  # "vector" or "hybrid"; "rerank" when the reranker is enabled
+    reranker_enabled: bool = False
+    reranker_model: str = "BAAI/bge-reranker-v2-m3"
+    evidence_threshold: float = 0.0
