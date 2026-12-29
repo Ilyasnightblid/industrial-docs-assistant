@@ -1,0 +1,40 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://postgres:5432/docs}
+    username: ${DB_USER:api_user}
+    password: ${API_DB_PASSWORD:dev-only-api}
+    hikari:
+      maximum-pool-size: 10
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 21MB
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+  mvc:
+    problemdetails:
+      enabled: true
+  threads:
+    virtual:
+      enabled: true
+  lifecycle:
+    timeout-per-shutdown-phase: 10s
+server:
+  forward-headers-strategy: framework
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+logging:
+  structured:
+    format:
+      console: logstash
+app:
+  jwt-secret: ${JWT_SECRET:dev-only-jwt-secret-change-me-0000000000}
+  internal-token: ${INTERNAL_TOKEN:dev-only-internal-token-change-me-0000}
+  ai-url: ${AI_URL:http://ai:8000}
+  storage-dir: ${STORAGE_DIR:/files}
+  seed-demo: ${SEED_DEMO:false}
+  demo-password: ${DEMO_PASSWORD:demo-local-only}
+  questions-per-minute: ${QUESTIONS_PER_MINUTE:20}
