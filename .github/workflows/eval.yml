@@ -1,0 +1,30 @@
+name: retrieval-eval
+
+on:
+  push:
+    paths: ["ai/**", "worker/**", "db/**", "eval/**", "data/corpus/**"]
+  pull_request:
+    paths: ["ai/**", "worker/**", "db/**", "eval/**", "data/corpus/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  recall:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      COMPOSE_FILE: compose.yaml:compose.ci.yaml
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/cache@v4
+        with:
+          path: models
+          key: models-bge-m3
+      - run: mkdir -p models && sudo chown -R 10001 models
+      - run: docker compose up -d --build --wait --wait-timeout 1800 worker
+      - name: Wait for the corpus to be indexed
+        run: bash scripts/wait_for_ingestion.sh
+      - run: bash scripts/evaluate.sh retrieval B --min-recall 0.8
+      - run: sudo chown -R "$USER" models
+        if: always()

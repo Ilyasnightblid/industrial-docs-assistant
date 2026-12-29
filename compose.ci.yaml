@@ -1,0 +1,5 @@
+# CI only: keep the model in a folder that the workflow can cache.
+services:
+  ai:
+    volumes:
+      - ./models:/models

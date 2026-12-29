@@ -1,0 +1,28 @@
+# Manual: needs the repository secrets LLM_BASE_URL, LLM_API_KEY and LLM_MODEL.
+name: full-eval
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  answers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      LLM_FAKE: "false"
+      LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+      LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+      LLM_MODEL: ${{ secrets.LLM_MODEL }}
+    steps:
+      - uses: actions/checkout@v5
+      - run: docker compose up -d --build --wait --wait-timeout 1800 worker mcp
+      - run: bash scripts/wait_for_ingestion.sh
+      - run: bash scripts/evaluate.sh retrieval B
+      - run: bash scripts/evaluate.sh answers
+      - uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: eval/results/
