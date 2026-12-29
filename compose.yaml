@@ -45,6 +45,8 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL:-}
       LLM_API_KEY: ${LLM_API_KEY:-}
       LLM_MODEL: ${LLM_MODEL:-}
+      # Chosen by scripts/evaluate.sh calibrate B on eval/calibration.jsonl (see eval/results/).
+      EVIDENCE_THRESHOLD: ${EVIDENCE_THRESHOLD:-0.5562}
       MCP_URL: http://mcp:8000/mcp
       MCP_AGENT_TOKEN: ${MCP_AGENT_TOKEN:-dev-only-mcp-agent-token-change-me-00}
     volumes:

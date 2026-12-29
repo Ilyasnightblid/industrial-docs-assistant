@@ -1,0 +1,980 @@
+{
+  "date": "2026-12-29T16:43:32+00:00",
+  "commit": "627e77a",
+  "variant": "B",
+  "status": "résultats provisoires",
+  "config": {
+    "top_k": 5,
+    "search_mode": "hybrid",
+    "embedding_model": "BAAI/bge-m3",
+    "reranker_model": null
+  },
+  "p95_search_ms": 129.6,
+  "questions_file": "gold.jsonl",
+  "answerable_questions": 30,
+  "unreviewed_questions": 50,
+  "hits": 30,
+  "recall_at_5": 1.0,
+  "details": [
+    {
+      "id": "g01",
+      "hit": true,
+      "search_ms": 208.7,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.7441
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.7226
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.7078
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.6769
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.5843
+        ]
+      ]
+    },
+    {
+      "id": "g02",
+      "hit": true,
+      "search_ms": 114.0,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5164
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.486
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.4896
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.4663
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.4539
+        ]
+      ]
+    },
+    {
+      "id": "g03",
+      "hit": true,
+      "search_ms": 123.7,
+      "top": [
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          2,
+          0.7593
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.6263
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5893
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.6408
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.547
+        ]
+      ]
+    },
+    {
+      "id": "g04",
+      "hit": true,
+      "search_ms": 124.6,
+      "top": [
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.6817
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.5899
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.546
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.6097
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.6056
+        ]
+      ]
+    },
+    {
+      "id": "g05",
+      "hit": true,
+      "search_ms": 122.9,
+      "top": [
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.5981
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.5039
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.5748
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.4931
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.5272
+        ]
+      ]
+    },
+    {
+      "id": "g06",
+      "hit": true,
+      "search_ms": 112.8,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.6726
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.6148
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.6134
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.6382
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.4989
+        ]
+      ]
+    },
+    {
+      "id": "g07",
+      "hit": true,
+      "search_ms": 122.9,
+      "top": [
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.7437
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.6897
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.6033
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          2,
+          0.5235
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.4984
+        ]
+      ]
+    },
+    {
+      "id": "g08",
+      "hit": true,
+      "search_ms": 114.4,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.4131
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.6002
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.6744
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.4163
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.5368
+        ]
+      ]
+    },
+    {
+      "id": "g09",
+      "hit": true,
+      "search_ms": 112.9,
+      "top": [
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.7074
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.6314
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          2,
+          0.5539
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.4705
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.4565
+        ]
+      ]
+    },
+    {
+      "id": "g10",
+      "hit": true,
+      "search_ms": 119.4,
+      "top": [
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.6796
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.513
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.4627
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.3638
+        ],
+        [
+          "qualite-etalonnage.md",
+          null,
+          0.4
+        ]
+      ]
+    },
+    {
+      "id": "g11",
+      "hit": true,
+      "search_ms": 117.1,
+      "top": [
+        [
+          "qualite-non-conformites.pdf",
+          2,
+          0.762
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          1,
+          0.6247
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          1,
+          0.6107
+        ],
+        [
+          "qualite-etalonnage.md",
+          null,
+          0.4603
+        ],
+        [
+          "qualite-audit-5s.docx",
+          null,
+          0.462
+        ]
+      ]
+    },
+    {
+      "id": "g12",
+      "hit": true,
+      "search_ms": 113.5,
+      "top": [
+        [
+          "logistique-reception.pdf",
+          1,
+          0.6822
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.4843
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4755
+        ],
+        [
+          "logistique-reception.pdf",
+          2,
+          0.5483
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.383
+        ]
+      ]
+    },
+    {
+      "id": "g13",
+      "hit": true,
+      "search_ms": 112.6,
+      "top": [
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.6864
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.5594
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.4729
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.4086
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4195
+        ]
+      ]
+    },
+    {
+      "id": "g14",
+      "hit": true,
+      "search_ms": 114.2,
+      "top": [
+        [
+          "logistique-expedition.docx",
+          null,
+          0.7327
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4479
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.306
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.3397
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.3135
+        ]
+      ]
+    },
+    {
+      "id": "g21",
+      "hit": true,
+      "search_ms": 117.8,
+      "top": [
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.6742
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5681
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.5607
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5181
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          2,
+          0.5461
+        ]
+      ]
+    },
+    {
+      "id": "g22",
+      "hit": true,
+      "search_ms": 118.3,
+      "top": [
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          3,
+          0.5931
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5673
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.5687
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5284
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.5393
+        ]
+      ]
+    },
+    {
+      "id": "g23",
+      "hit": true,
+      "search_ms": 121.1,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.7025
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.6203
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.6024
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.6165
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.508
+        ]
+      ]
+    },
+    {
+      "id": "g24",
+      "hit": true,
+      "search_ms": 122.2,
+      "top": [
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          2,
+          0.6579
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5892
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5274
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          3,
+          0.5619
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          1,
+          0.4714
+        ]
+      ]
+    },
+    {
+      "id": "g25",
+      "hit": true,
+      "search_ms": 127.3,
+      "top": [
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.766
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.5874
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.5586
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          2,
+          0.4569
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.4464
+        ]
+      ]
+    },
+    {
+      "id": "g26",
+      "hit": true,
+      "search_ms": 129.6,
+      "top": [
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.7122
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.5942
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.5823
+        ],
+        [
+          "maintenance-procedure-joint-p204.pdf",
+          1,
+          0.5266
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          2,
+          0.5077
+        ]
+      ]
+    },
+    {
+      "id": "g27",
+      "hit": true,
+      "search_ms": 119.7,
+      "top": [
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.6977
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.5681
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          2,
+          0.5075
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.4229
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.4029
+        ]
+      ]
+    },
+    {
+      "id": "g28",
+      "hit": true,
+      "search_ms": 120.6,
+      "top": [
+        [
+          "maintenance-convoyeur-t310.pdf",
+          2,
+          0.6445
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.5589
+        ],
+        [
+          "maintenance-convoyeur-t310.pdf",
+          1,
+          0.5483
+        ],
+        [
+          "maintenance-pompe-p204-manuel.pdf",
+          2,
+          0.5408
+        ],
+        [
+          "maintenance-compresseur-c101.docx",
+          null,
+          0.4817
+        ]
+      ]
+    },
+    {
+      "id": "g29",
+      "hit": true,
+      "search_ms": 110.6,
+      "top": [
+        [
+          "maintenance-consignation.md",
+          null,
+          0.7182
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.5165
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.5886
+        ],
+        [
+          "maintenance-consignation.md",
+          null,
+          0.4581
+        ],
+        [
+          "maintenance-note-prestataire.md",
+          null,
+          0.5397
+        ]
+      ]
+    },
+    {
+      "id": "g30",
+      "hit": true,
+      "search_ms": 117.9,
+      "top": [
+        [
+          "qualite-audit-5s.docx",
+          null,
+          0.7366
+        ],
+        [
+          "qualite-audit-5s.docx",
+          null,
+          0.5866
+        ],
+        [
+          "qualite-audit-5s.docx",
+          null,
+          0.5786
+        ],
+        [
+          "qualite-audit-5s.docx",
+          null,
+          0.4514
+        ],
+        [
+          "qualite-etalonnage.md",
+          null,
+          0.4856
+        ]
+      ]
+    },
+    {
+      "id": "g31",
+      "hit": true,
+      "search_ms": 111.8,
+      "top": [
+        [
+          "qualite-etalonnage.md",
+          null,
+          0.7031
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          2,
+          0.4903
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.4915
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          1,
+          0.4806
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.4558
+        ]
+      ]
+    },
+    {
+      "id": "g32",
+      "hit": true,
+      "search_ms": 121.9,
+      "top": [
+        [
+          "qualite-non-conformites.pdf",
+          2,
+          0.683
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          1,
+          0.6058
+        ],
+        [
+          "qualite-non-conformites.pdf",
+          1,
+          0.5781
+        ],
+        [
+          "qualite-etalonnage.md",
+          null,
+          0.4674
+        ],
+        [
+          "qualite-controle-reception.docx",
+          null,
+          0.4339
+        ]
+      ]
+    },
+    {
+      "id": "g33",
+      "hit": true,
+      "search_ms": 118.2,
+      "top": [
+        [
+          "logistique-reception.pdf",
+          1,
+          0.5767
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4977
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4068
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4332
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.3535
+        ]
+      ]
+    },
+    {
+      "id": "g34",
+      "hit": true,
+      "search_ms": 119.5,
+      "top": [
+        [
+          "logistique-expedition.docx",
+          null,
+          0.6289
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4603
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.3988
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.3535
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.4291
+        ]
+      ]
+    },
+    {
+      "id": "g35",
+      "hit": true,
+      "search_ms": 121.1,
+      "top": [
+        [
+          "logistique-inventaire.md",
+          null,
+          0.637
+        ],
+        [
+          "logistique-inventaire.md",
+          null,
+          0.4821
+        ],
+        [
+          "logistique-inventaire.md",
+          null,
+          0.3688
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.4265
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.425
+        ]
+      ]
+    },
+    {
+      "id": "g36",
+      "hit": true,
+      "search_ms": 111.5,
+      "top": [
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.6446
+        ],
+        [
+          "logistique-stockage-chimique.md",
+          null,
+          0.4667
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.4348
+        ],
+        [
+          "logistique-expedition.docx",
+          null,
+          0.3915
+        ],
+        [
+          "logistique-reception.pdf",
+          1,
+          0.3772
+        ]
+      ]
+    }
+  ]
+}

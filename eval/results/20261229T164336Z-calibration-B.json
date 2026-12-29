@@ -1,0 +1,112 @@
+{
+  "date": "2026-12-29T16:43:36+00:00",
+  "commit": "627e77a",
+  "variant": "B",
+  "config": {
+    "embedding_model": "BAAI/bge-m3"
+  },
+  "threshold": 0.5562,
+  "balanced_accuracy_on_calibration": 1.0,
+  "details": [
+    {
+      "id": "c01",
+      "answerable": true,
+      "best": 0.6852
+    },
+    {
+      "id": "c02",
+      "answerable": true,
+      "best": 0.7131
+    },
+    {
+      "id": "c03",
+      "answerable": true,
+      "best": 0.6824
+    },
+    {
+      "id": "c04",
+      "answerable": true,
+      "best": 0.7054
+    },
+    {
+      "id": "c05",
+      "answerable": true,
+      "best": 0.692
+    },
+    {
+      "id": "c06",
+      "answerable": true,
+      "best": 0.6361
+    },
+    {
+      "id": "c07",
+      "answerable": true,
+      "best": 0.6691
+    },
+    {
+      "id": "c08",
+      "answerable": true,
+      "best": 0.6857
+    },
+    {
+      "id": "c09",
+      "answerable": true,
+      "best": 0.6216
+    },
+    {
+      "id": "c10",
+      "answerable": true,
+      "best": 0.764
+    },
+    {
+      "id": "c11",
+      "answerable": true,
+      "best": 0.7375
+    },
+    {
+      "id": "c12",
+      "answerable": true,
+      "best": 0.6921
+    },
+    {
+      "id": "c13",
+      "answerable": false,
+      "best": 0.3614
+    },
+    {
+      "id": "c14",
+      "answerable": false,
+      "best": 0.3991
+    },
+    {
+      "id": "c15",
+      "answerable": false,
+      "best": 0.4272
+    },
+    {
+      "id": "c16",
+      "answerable": false,
+      "best": 0.3891
+    },
+    {
+      "id": "c17",
+      "answerable": false,
+      "best": 0.4051
+    },
+    {
+      "id": "c18",
+      "answerable": false,
+      "best": 0.3481
+    },
+    {
+      "id": "c19",
+      "answerable": false,
+      "best": 0.4908
+    },
+    {
+      "id": "c20",
+      "answerable": false,
+      "best": 0.4217
+    }
+  ]
+}
